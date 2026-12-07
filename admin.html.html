@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DIU HOODIE HUB – Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0221;--card:#1a0b33;--mut:#c9b8e8;--pink:#ff3d81;--org:#ff9a3c;--teal:#17e3d0;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:#fff;font:400 15px/1.55 'Poppins',system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;font-weight:400}
+h3{margin:6px 0 14px;font-size:28px;color:var(--teal)}
+.bar{position:sticky;top:0;z-index:10;background:#1a0b33;border-bottom:1px solid var(--pink);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+button{font:600 12px 'Poppins',sans-serif;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;border:0;border-radius:6px;padding:9px 14px;background:#fff;color:#12012b;transition:.2s}
+button:hover{transform:translateY(-1px)}
+button.on{background:var(--teal)}
+button.hot{background:linear-gradient(90deg,var(--pink),var(--org));color:#fff;box-shadow:0 4px 16px rgba(255,61,129,.35)}
+button.sm{padding:5px 10px;font-size:11px}
+#st{font-size:12px;color:var(--teal);font-weight:500}
+.wrap{max-width:920px;margin:0 auto;padding:22px 16px 90px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 0;text-transform:uppercase;letter-spacing:.08em}
+input,textarea,select{width:100%;background:#0d0221;color:#fff;border:1px solid #5b1a8c;border-radius:6px;padding:9px 10px;font:inherit;margin-top:4px}
+textarea{min-height:80px}input[type=color]{height:42px;padding:2px}
+.ck{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:#fff;margin-top:10px}.ck input{width:auto;margin:0}
+.pc{background:var(--card);border:1px solid #3a1d63;border-radius:12px;padding:16px;margin-bottom:14px}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.pt span button{margin-left:4px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid #3a1d63;border-radius:12px;padding:14px}.stat b{display:block;font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--org);line-height:1.1}
+.d{color:var(--mut);font-size:13px}
+.th{width:64px;height:64px;border-radius:8px;object-fit:cover;background:#2a0a4a;flex:none;border:1px solid #5b1a8c}
+.row{display:flex;gap:12px;align-items:center}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:3px 0}.kv b{text-align:right}
+.box{max-width:440px;margin:14vh auto;background:var(--card);border:1px solid var(--pink);border-radius:16px;padding:28px;text-align:center}
+.er{color:#ff6b93;font-size:13px;min-height:1.2em;margin:8px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input type="file" id="of" accept=".html,text/html" hidden>
+<input type="file" id="imf" accept="image/*" hidden>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RE=/(<script id="d" type="application\/json">)([\s\S]*?)(<\/script>)/;
+const OLD_IMG_RE=/\/\^\(https:\\\/\\\/\|\\\/_blob\\\/\)\//;
+const NEW_IMG_RE='/^(https:\\/\\/|\\/_blob\\/|images\\/|data:image\\/)/';
+const KEY='dhh_orders_v1';
+
+let D=null,SRC='',tab='Dashboard',dirty=false,orders=[],imgIdx=0,unlocked=false;
+try{orders=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const saveO=()=>{try{localStorage.setItem(KEY,JSON.stringify(orders))}catch(e){alert('Could not save orders in browser storage.')}};
+const get=p=>p.split('.').reduce((o,k)=>o[k],D);
+const set=(p,v)=>{const a=p.split('.'),l=a.pop();a.reduce((o,k)=>o[k],D)[l]=v};
+
+const TABS=['Dashboard','Products','Offers','Sizes','Content','Settings','Orders'];
+const fld=(p,l,t)=>`<label>${l}${t==='t'?`<textarea data-k="${p}">${esc(get(p))}</textarea>`:`<input${t==='c'?' type="color"':''} data-k="${p}" value="${esc(get(p))}">`}</label>`;
+const ck=(p,l)=>`<label class="ck"><input type="checkbox" data-k="${p}"${get(p)?' checked':''}> ${l}</label>`;
+
+async function hashPw(pw,salt){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);
+  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+function load(t){
+  const m=RE.exec(t);
+  if(!m){alert('Invalid file! Please select your DIU HOODIE HUB index.html file.');return false;}
+  try{D=JSON.parse(m[2])}catch(e){alert('Could not read website data.');return false;}
+  SRC=t;
+  D.pay=D.pay||{};D.offers=D.offers||[];D.colors=D.colors||[];D.sizes=D.sizes||[];D.features=D.features||[];D.products=D.products||[];
+  dirty=false;
+  unlocked=!D.pwh;
+  ui();
+  return true;
+}
+
+function ui(){
+  const a=$('#app');
+  if(!D){
+    a.innerHTML=`<div class="box">
+      <h3>DIU HOODIE HUB – ADMIN</h3>
+      <p class="d">Open your website file (<b>index.html</b> or <b>DIU HOODIE HUB_2.html</b>) to manage products, offers, and settings.</p>
+      <button class="hot" id="pick" style="margin-top:10px">Select Website HTML File</button>
+    </div>`;
+    return;
+  }
+  if(!unlocked){
+    a.innerHTML=`<form class="box" id="lf">
+      <h3>ADMIN LOGIN</h3>
+      <p class="d">Enter your admin password to unlock the dashboard.</p>
+      <input type="password" id="pw" placeholder="Admin password" required autofocus>
+      <p class="er" id="pe"></p>
+      <button class="hot" style="width:100%">Unlock Panel</button>
+      <button type="button" id="pick" style="width:100%;margin-top:8px">Load Different File</button>
+    </form>`;
+    $('#lf').onsubmit=async e=>{
+      e.preventDefault();
+      const h=await hashPw($('#pw').value,D.pws);
+      if(h===D.pwh){unlocked=true;ui();}
+      else{$('#pe').textContent='Wrong password. Please try again.';}
+    };
+    return;
+  }
+  a.innerHTML=`<div class="bar">
+    <div class="tabs">${TABS.map(t=>`<button data-tab="${t}"${t===tab?' class="on"':''}>${t}</button>`).join('')}</div>
+    <span id="st">${dirty?'● Unsaved changes':''}</span>
+    <button id="pick">Open File</button>
+    <button class="hot" id="dl">Download Updated index.html</button>
+  </div><div class="wrap" id="body"></div>`;
+  show();
+}
+
+function show(){
+  const live=orders.filter(o=>o.status!=='Cancelled'),rev=live.reduce((a,o)=>a+(+o.amount||0),0);
+  let b='';
+  if(tab==='Dashboard'){
+    b=`<h3>Store Overview</h3>
+    <div class="stats">
+      <div class="stat"><b>${D.products.length}</b>Total Hoodies</div>
+      <div class="stat"><b>${D.products.filter(p=>!p.hide).length}</b>Active in Store</div>
+      <div class="stat"><b>${orders.length}</b>Logged Orders</div>
+      <div class="stat"><b>${orders.filter(o=>o.status==='New').length}</b>New Orders</div>
+      <div class="stat"><b>৳${rev.toLocaleString()}</b>Revenue</div>
+    </div>
+    <div class="pc">
+      <b>How to publish changes to your live website:</b>
+      <ol class="d" style="margin-bottom:0">
+        <li>Edit your products, prices, offers, or text using the tabs above.</li>
+        <li>Click <b>Download Updated index.html</b> at the top right.</li>
+        <li>Upload and replace the old <b>index.html</b> on your hosting (Netlify / Vercel / GitHub Pages / cPanel).</li>
+      </ol>
+    </div>`;
+  }
+  if(tab==='Products'){
+    b='<h3>Manage Hoodies</h3>'+D.products.map((p,i)=>`<div class="pc">
+      <div class="pt">
+        <div class="row">${/^(https:\/\/|images\/|data:image\/)/.test(p.img||'')?`<img class="th" src="${esc(p.img)}" alt="">`:'<div class="th"></div>'}<b>#${i+1} ${esc(p.name)}</b></div>
+        <span><button class="sm" data-mv="${i},-1">↑</button><button class="sm" data-mv="${i},1">↓</button><button class="sm" data-del="${i}">Delete</button></span>
+      </div>
+      <div class="g2">${fld(`products.${i}.name`,'Hoodie Name')}${fld(`products.${i}.price`,'Price (e.g. ৳2,490)')}</div>
+      ${fld(`products.${i}.desc`,'Description','t')}
+      <div class="g2">${fld(`products.${i}.tag`,'Badge (e.g. New, Hot, Limited)')}${fld(`products.${i}.img`,'Image URL or Upload below')}</div>
+      <button class="sm" data-pick="${i}" style="margin-top:8px">Upload Image from Device</button>
+      ${ck(`products.${i}.pre`,'Pre-order item (shows in Pre-order section)')}
+      ${fld(`products.${i}.preNote`,'Pre-order delivery note (e.g. Ships in 10–15 days)')}
+      ${ck(`products.${i}.hide`,'Hide from store')}
+    </div>`).join('')+'<button class="hot" id="padd">+ Add New Hoodie</button>';
+  }
+  if(tab==='Offers'){
+    b='<h3>Offers & Promo Codes</h3>'+D.offers.map((o,i)=>`<div class="pc">
+      <div class="pt"><b>${esc(o.t)}</b><button class="sm" data-xdel="${i}">Delete</button></div>
+      ${fld(`offers.${i}.t`,'Offer Title')}
+      ${fld(`offers.${i}.d`,'Offer Description','t')}
+      <div class="g2">${fld(`offers.${i}.code`,'Promo Code (e.g. DIU10)')}${fld(`offers.${i}.off`,'Discount % (e.g. 10)')}</div>
+      ${ck(`offers.${i}.on`,'Activate & show on website')}
+    </div>`).join('')+'<button class="hot" id="xadd">+ Add Offer</button>'+fld('offersTitle','Offers Section Heading');
+  }
+  if(tab==='Sizes'){
+    b='<h3>Size Guide (Inches)</h3>'+D.sizes.map((z,i)=>`<div class="pc">
+      <div class="pt"><b>Size: ${esc(z.s)}</b><button class="sm" data-sdel="${i}">Delete</button></div>
+      <div class="g2">${fld(`sizes.${i}.s`,'Size Label')}${fld(`sizes.${i}.chest`,'Chest')}${fld(`sizes.${i}.len`,'Length')}${fld(`sizes.${i}.sh`,'Shoulder')}</div>
+    </div>`).join('')+'<button class="hot" id="sadd">+ Add Size</button>'+fld('sizeTitle','Section Title')+fld('sizeNote','Size Guide Note','t')+
+    '<h3 style="margin-top:28px">Available Colours</h3>'+D.colors.map((c,i)=>`<div class="pc">
+      <div class="g2">${fld(`colors.${i}.n`,'Colour Name')}${fld(`colors.${i}.c`,'Colour Hex','c')}</div>
+      <button class="sm" data-cdel="${i}" style="margin-top:8px">Delete</button>
+    </div>`).join('')+'<button class="hot" id="cadd">+ Add Colour</button>';
+  }
+  if(tab==='Content'){
+    b='<h3>Website Text & Sections</h3>'+[['brand','Brand Name'],['tagline','Top Tagline'],['heroTitle','Hero Title'],['heroSub','Hero Subtitle','t'],['cta','Hero Button Text'],['shopTitle','Collection Heading'],['orderTitle','Order Section Heading'],['preTitle','Pre-order Heading'],['preText','Pre-order Description','t'],['aboutTitle','About Heading'],['aboutText','About Description','t'],['contactTitle','Contact Heading'],['contactText','Contact Description','t'],['footer','Footer Copyright'],['blurb','Footer Short Bio','t']].map(f=>fld(...f)).join('')+
+    '<h3 style="margin-top:24px">Feature Highlights</h3>'+D.features.map((f,i)=>`<div class="pc"><div class="g2">${fld(`features.${i}.t`,`Feature ${i+1} Title`)}${fld(`features.${i}.d`,`Feature ${i+1} Subtitle`)}</div></div>`).join('');
+  }
+  if(tab==='Settings'){
+    b='<h3>Store & Delivery Settings</h3>'+fld('whatsapp','WhatsApp Number (with 880, digits only)')+
+    '<div class="g2">'+fld('chIn','Inside Dhaka Delivery (৳)')+fld('chOut','Outside Dhaka Delivery (৳)')+'</div>'+
+    ck('freeAll','Free delivery on ALL orders')+fld('freeAbove','Free delivery on orders above (৳) (0 = disabled)')+
+    '<h3 style="margin-top:24px">Payment Methods</h3>'+ck('pay.cod','Enable Cash on Delivery (COD)')+
+    fld('pay.name','Account Holder Name (Optional)')+
+    '<div class="g2">'+fld('pay.bkash','bKash Number')+fld('pay.nagad','Nagad Number')+'</div>'+
+    '<h3 style="margin-top:24px">Theme Colours</h3><div class="g2">'+fld('theme.a','Primary Neon Colour','c')+fld('theme.b','Secondary Accent Colour','c')+'</div>'+
+    '<h3 style="margin-top:24px">Admin Security</h3><div class="pc"><p class="d" style="margin-top:0">Change the password required to open this admin panel.</p><div class="g2"><input type="password" id="npw1" placeholder="New password (min 6 chars)"><input type="password" id="npw2" placeholder="Confirm new password"></div><button class="sm" id="setpw" style="margin-top:10px">Update Password</button> <span id="pwmsg" class="d"></span></div>';
+  }
+  if(tab==='Orders'){
+    b=`<h3>Customer Orders (Saved Locally)</h3>
+    <div class="pc">
+      <p class="d" style="margin-top:0">Paste the WhatsApp order message received from a customer to log and track it here.</p>
+      <textarea id="pst" placeholder="Paste full WhatsApp order message here..."></textarea>
+      <button class="hot" id="oadd" style="margin-top:10px">Add Pasted Order</button> <span id="pmsg" class="d"></span>
+      <details style="margin-top:12px"><summary class="d" style="cursor:pointer">+ Add order manually</summary>
+        <div class="g2" style="margin-top:8px"><input id="oc" placeholder="Customer Name"><input id="op" placeholder="Phone"><input id="oi" placeholder="Items & Size"><input id="oa" type="number" placeholder="Total ৳"></div>
+        <button class="hot" id="omadd" style="margin-top:10px">Save Order</button>
+      </details>
+    </div>
+    <button class="sm" id="csv" style="margin-bottom:14px">Export Orders to CSV</button>`+
+    [...orders].sort((a,c)=>(c.ts||0)-(a.ts||0)).map(o=>`<div class="pc">
+      <div class="pt"><b>${esc(o.oid?'#'+o.oid+' · ':'')}${esc(o.cust)}</b><button class="sm" data-odel="${o.id}">Delete</button></div>
+      <p class="d" style="margin:2px 0">Phone: ${esc(o.phone)}${o.wa&&o.wa!==o.phone?' · WA: '+esc(o.wa):''}</p>
+      <div style="white-space:pre-line;margin:8px 0;font-size:14px">${esc(o.item)}</div>
+      <div class="kv"><span>Total Amount</span><b>৳${esc(o.amount)}</b></div>
+      ${o.pay?`<div class="kv"><span>Payment</span><b>${esc(o.pay)}</b></div>`:''}
+      ${o.addr?`<p class="d" style="margin:4px 0">Address: ${esc(o.addr)}</p>`:''}
+      <select data-ost="${o.id}" style="margin-top:8px">${['New','Confirmed','Shipped','Delivered','Cancelled'].map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select>
+    </div>`).join('');
+  }
+  $('#body').innerHTML=b;
+}
+
+function parseOrder(t){
+  const L=t.split(/\r?\n/).map(x=>x.trim()),f=k=>{const l=L.find(x=>x.toLowerCase().startsWith(k.toLowerCase()+':'));return l?l.slice(l.indexOf(':')+1).trim():''};
+  const id=(t.match(/New Order\s+([A-Z0-9]+)/i)||[])[1]||'',items=L.filter(x=>/^\d+\)/.test(x)).join('\n'),tm=t.match(/Total:\s*৳\s*([\d,.]+)/),name=f('Name');
+  if(!name||!items)return null;
+  return{oid:id,cust:name,phone:f('Phone'),wa:f('WhatsApp'),email:f('Email'),addr:f('Address'),item:items,amount:tm?+tm[1].replace(/,/g,''):0,pay:f('Payment'),status:'New',ts:Date.now()};
+}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+function dl(){
+  let t=SRC.replace(RE,(a,x,y,z)=>x+JSON.stringify(D).replace(/</g,'\\u003c')+z);
+  t=t.replace(OLD_IMG_RE,NEW_IMG_RE);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([t],{type:'text/html'}));
+  a.download='index.html';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  dirty=false;
+  $('#st').textContent='✓ Downloaded index.html';
+}
+
+document.addEventListener('input',e=>{
+  const t=e.target,k=t.dataset&&t.dataset.k;
+  if(k&&D){set(k,t.type==='checkbox'?t.checked:t.value);dirty=true;$('#st').textContent='● Unsaved changes';}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.ost){const o=orders.find(x=>x.id===t.dataset.ost);if(o){o.status=t.value;saveO();}}
+});
+$('#of').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value='';};
+$('#imf').onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const im=new Image();
+    im.onload=()=>{
+      const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+      D.products[imgIdx].img=c.toDataURL('image/jpeg',.82);
+      dirty=true;show();$('#st').textContent='● Image added – download to save';
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);
+};
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(t.id==='pick')$('#of').click();
+  if(!D||!unlocked)return;
+  if(t.id==='dl')dl();
+  if(d.tab){tab=d.tab;show();document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));}
+  if(d.mv){const[i,s]=d.mv.split(',').map(Number),j=i+s;if(D.products[j]){[D.products[i],D.products[j]]=[D.products[j],D.products[i]];dirty=true;show();}}
+  if(d.del!==undefined&&confirm('Delete this hoodie?')){D.products.splice(+d.del,1);dirty=true;show();}
+  if(d.pick!==undefined){imgIdx=+d.pick;$('#imf').click();}
+  if(t.id==='padd'){D.products.push({name:'New Hoodie',price:'৳2,490',desc:'Heavyweight fleece hoodie.',img:'',tag:'New',hide:false,pre:false,preNote:''});dirty=true;show();}
+  if(t.id==='xadd'){D.offers.push({t:'New Offer',d:'Offer details here.',code:'',off:'',on:false});dirty=true;show();}
+  if(d.xdel!==undefined&&confirm('Delete this offer?')){D.offers.splice(+d.xdel,1);dirty=true;show();}
+  if(t.id==='sadd'){D.sizes.push({s:'XXXL',chest:'48',len:'31',sh:'22'});dirty=true;show();}
+  if(d.sdel!==undefined){D.sizes.splice(+d.sdel,1);dirty=true;show();}
+  if(t.id==='cadd'){D.colors.push({n:'Navy',c:'#1b2a4a'});dirty=true;show();}
+  if(d.cdel!==undefined){D.colors.splice(+d.cdel,1);dirty=true;show();}
+  if(t.id==='setpw'){
+    const p1=$('#npw1').value,p2=$('#npw2').value,m=$('#pwmsg');
+    if(p1.length<6){m.textContent='Password must be at least 6 characters.';return;}
+    if(p1!==p2){m.textContent='Passwords do not match.';return;}
+    D.pws=[...crypto.getRandomValues(new Uint32Array(4))].join('-');
+    D.pwh=await hashPw(p1,D.pws);
+    dirty=true;$('#st').textContent='● Password updated – download to save';
+    m.textContent='Password changed! Remember to download index.html.';
+    $('#npw1').value='';$('#npw2').value='';
+  }
+  if(t.id==='oadd'){
+    const o=parseOrder($('#pst').value),m=$('#pmsg');
+    if(!o)m.textContent='Could not parse message. Paste the full order text.';
+    else if(o.oid&&orders.some(x=>x.oid===o.oid))m.textContent='Order already exists.';
+    else{o.id=uid();orders.push(o);saveO();show();}
+  }
+  if(t.id==='omadd'){
+    const v=id=>$('#'+id).value.trim();if(!v('oc'))return;
+    orders.push({id:uid(),oid:'',cust:v('oc'),phone:v('op'),item:v('oi'),amount:+v('oa')||0,status:'New',ts:Date.now()});
+    saveO();show();
+  }
+  if(d.odel&&confirm('Delete this order?')){orders=orders.filter(x=>x.id!==d.odel);saveO();show();}
+  if(t.id==='csv'){
+    const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',h=['oid','cust','phone','wa','email','addr','item','amount','pay','status'];
+    const c=[h.join(',')].concat(orders.map(o=>h.map(k=>q(o[k])).join(','))).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+c],{type:'text/csv'}));a.download='diu-hoodie-orders.csv';document.body.appendChild(a);a.click();a.remove();
+  }
+});
+
+(async()=>{
+  ui();
+  if(location.protocol.startsWith('http')){
+    try{
+      const r=await fetch('index.html',{cache:'no-store'});
+      if(r.ok)load(await r.text());
+    }catch(e){}
+  }
+})();
+</script>
+</body>
+</html>

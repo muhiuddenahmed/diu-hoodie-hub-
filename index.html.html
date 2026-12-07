@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" style="--pink: #ff0a60; --org: #ff9a3c; color-scheme: dark;" data-theme="dark"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DIU HOODIE HUB</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0221;--card:#1a0b33;--mut:#c9b8e8;--pink:#ff3d81;--org:#ff9a3c;--teal:#17e3d0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:#fff;font:400 16px/1.6 Poppins,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;margin:0;font-weight:400}
+.nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+.logo{font-size:28px;text-shadow:0 0 14px var(--pink)}
+.nav a{color:#fff;text-decoration:none;margin-left:20px;font-size:14px;text-transform:uppercase;letter-spacing:.1em}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 6vw 80px;overflow:hidden;background:linear-gradient(180deg,#12012b 0%,#5b1a8c 32%,var(--pink) 66%,var(--org) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(transparent,var(--bg))}
+.sun{position:absolute;left:50%;bottom:16%;width:min(60vw,420px);aspect-ratio:1;transform:translate(-50%,calc(var(--sy,0)*.35px));border-radius:50%;animation:sn 5s ease-in-out infinite;background:linear-gradient(#ffe45e,var(--org) 60%,var(--pink));-webkit-mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 18px);mask:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 18px);opacity:.9}
+.palm{position:absolute;bottom:0;height:70%;z-index:2}.palm.l{left:-2%}.palm.r{right:-2%;transform:scaleX(-1)}
+.hc{position:relative;z-index:3;max-width:900px}
+.kick{display:inline-block;margin:0 0 10px;padding:4px 16px;border:1px solid var(--teal);color:var(--teal);border-radius:99px;font-size:13px;letter-spacing:.25em;text-transform:uppercase}
+h1{font-size:clamp(56px,13vw,168px);line-height:.95;background:linear-gradient(180deg,#fff 20%,#ffd1e3);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(255,61,129,.6))}
+.sub{font-size:clamp(15px,2.2vw,20px);max-width:560px;margin:14px auto 26px}
+.btn,button{font:600 14px Poppins,sans-serif;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;border:0;border-radius:6px;padding:12px 22px;background:#fff;color:#12012b;text-decoration:none;display:inline-block}
+.hot,.buy{background:linear-gradient(90deg,var(--pink),var(--org));color:#fff;box-shadow:0 6px 28px rgba(255,61,129,.4)}
+.mq{background:var(--pink);overflow:hidden;white-space:nowrap;font-family:'Bebas Neue',Impact,sans-serif;font-size:26px;letter-spacing:.12em;padding:6px 0}
+.mq span{display:inline-block;padding-right:3em;animation:m 18s linear infinite}
+@keyframes m{to{transform:translateX(-100%)}}
+section{padding:80px 6vw}
+h2{font-size:clamp(40px,6vw,72px);text-align:center;margin-bottom:36px;background:linear-gradient(90deg,var(--pink),var(--org));-webkit-background-clip:text;background-clip:text;color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:1200px;margin:0 auto}
+.card{background:var(--card);border:1px solid #3a1d63;border-radius:14px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 12px 40px rgba(255,61,129,.3)}
+.ph{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.g0{background:linear-gradient(160deg,var(--pink),var(--org))}.g1{background:linear-gradient(160deg,var(--teal),#7b1fa2)}.g2{background:linear-gradient(160deg,#7b1fa2,var(--pink))}.g3{background:linear-gradient(160deg,var(--org),var(--teal))}
+.ph svg{width:62%;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}.ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:#0d0221;color:var(--teal);font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding:3px 10px;border-radius:99px;z-index:2}
+.ci{padding:18px}.ci h3{font-size:28px}.d{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pr{font-family:'Bebas Neue',Impact,sans-serif;font-size:30px;color:var(--teal)}
+select,input,textarea{background:#0d0221;color:#fff;border:1px solid #5b1a8c;border-radius:6px;padding:8px 10px;font:inherit;width:100%}
+.row select{width:auto}
+.buy{display:block;text-align:center}
+.wrap{max-width:720px;margin:0 auto;color:var(--mut)}
+#about,#contact{text-align:center}
+#contact{background:linear-gradient(180deg,var(--bg),#2a0a4a)}
+footer{text-align:center;padding:28px;color:var(--mut);font-size:13px}
+#fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50}
+#panel{display:none;position:fixed;inset:0;z-index:100;background:var(--bg);overflow:auto;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.bar{position:sticky;top:0;z-index:2;background:#1a0b33;border-bottom:1px solid var(--pink);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar .tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.bar button{padding:8px 14px;font-size:12px}.bar button.on{background:var(--teal)}
+#st{font-size:12px;color:var(--mut)}
+.pb{max-width:900px;margin:0 auto;padding:20px 14px 80px}
+.pb h3{font-size:30px;margin:6px 0 14px;color:var(--teal)}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 0;text-transform:uppercase;letter-spacing:.08em}
+textarea{min-height:80px}
+input[type=color]{height:42px;padding:2px}
+.pc,.st{background:var(--card);border:1px solid #3a1d63;border-radius:12px;padding:14px;margin-bottom:14px}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pt button,.pc>button{padding:6px 10px;font-size:11px;margin:6px 4px 0 0}
+.ck{display:flex;gap:8px;align-items:center;margin-top:10px}.ck input{width:auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.st b{display:block;font:400 38px 'Bebas Neue',Impact,sans-serif;color:var(--org)}
+.or{display:grid;grid-template-columns:1fr 1fr 1fr auto auto;gap:8px;align-items:center;border-bottom:1px solid #3a1d63;padding:8px 0;font-size:14px}
+.g2c{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+@media(max-width:600px){.or{grid-template-columns:1fr 1fr}}
+.logo{white-space:nowrap;font-size:clamp(20px,6vw,28px)}
+.hc{text-shadow:0 2px 14px rgba(18,1,43,.55)}
+@media(max-width:600px){.palm{height:40%}.palm.l{left:-16%}.palm.r{right:-16%}.nav{padding:14px 4vw}.nav a{margin-left:10px;font-size:11px;letter-spacing:.04em}.nav{gap:8px}.logo{font-size:clamp(16px,4.6vw,28px)}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@keyframes fl{50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes gl{50%{text-shadow:0 0 30px var(--pink),0 0 8px var(--org)}}
+@keyframes sp{50%{box-shadow:0 6px 46px var(--pink)}}
+@keyframes sn{50%{filter:brightness(1.18)}}
+@keyframes pl{50%{transform:rotate(2.5deg)}}
+@keyframes pr{50%{transform:scaleX(-1) rotate(2.5deg)}}
+.rv{opacity:0}.rv.in{opacity:1;animation:up .7s backwards}
+.logo{animation:gl 3s ease-in-out infinite}
+.kick{animation:up .8s .1s backwards}
+h1{animation:up .9s .25s backwards}
+.sub{animation:up .9s .45s backwards}
+.hc .btn{animation:up .9s .65s backwards,sp 2.5s 1.6s infinite}
+.ph svg{animation:fl 4s ease-in-out infinite}
+.card:nth-child(even) .ph svg{animation-delay:-2s}
+.palm{transform-origin:bottom center}.palm.l{animation:pl 6s ease-in-out infinite}.palm.r{animation:pr 6s ease-in-out infinite}
+.btn,button{transition:transform .2s}.btn:hover,button:hover{transform:translateY(-2px) scale(1.03)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1}}
+#lock{position:fixed;inset:0;z-index:200;background:rgba(13,2,33,.94);display:grid;place-items:center}
+.lk{background:var(--card);border:1px solid var(--pink);border-radius:14px;padding:22px;width:min(92vw,340px);display:grid;gap:10px}
+#le{color:var(--pink);font-size:13px;margin:0;min-height:1em}
+.nav{position:fixed;transition:.3s}.nav.sc{background:rgba(13,2,33,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding-top:12px;padding-bottom:12px;border-bottom:1px solid #2d1556}
+.logo,h1,h2,h3,.pr{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em}
+h1{font-size:clamp(56px,13vw,168px);line-height:.95}
+h2{font-size:clamp(40px,6vw,72px);margin-bottom:34px}
+.logo{font-size:clamp(20px,5vw,28px)}
+.ci h3{font-size:28px}.pr{font-size:30px}
+.sub{font-size:clamp(14px,2vw,18px)}
+h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff;filter:none;text-shadow:0 4px 22px rgba(255,61,129,.55)}
+.eyebrow{text-align:center;color:var(--teal);letter-spacing:.3em;text-transform:uppercase;font-size:12px;margin:0 0 8px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:#2d1556;border-top:1px solid #2d1556;border-bottom:1px solid #2d1556}
+.ft{background:#12062a;padding:22px 20px;text-align:center}.ft b{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-size:20px;letter-spacing:.06em;color:var(--teal);margin-bottom:2px;font-weight:400}.ft span{color:var(--mut);font-size:13px}
+.row small{color:var(--mut);font-size:12px}
+.full{width:100%;text-align:center}
+#om{position:fixed;inset:0;z-index:150;background:rgba(13,2,33,.92);overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 12px 24px}
+.of{position:relative;max-width:460px;margin:0 auto;background:var(--card);border:1px solid var(--pink);border-radius:16px;padding:22px}
+.of h3{font-size:28px;margin-bottom:12px;padding-right:40px}.x{position:absolute;top:12px;right:12px;padding:6px 10px;font-size:12px}
+.os{display:flex;gap:12px;align-items:center;background:#0d0221;border-radius:10px;padding:10px;margin-bottom:6px}.os .ph{width:64px;border-radius:8px;flex:none}.os .ph svg{width:80%;animation:none}
+.qt{display:flex;align-items:center;gap:14px;margin-top:4px}.qt button{padding:6px 14px;font-size:16px}
+.sm{background:#0d0221;border-radius:10px;padding:12px;margin:14px 0 8px;font-size:14px}.sm div{display:flex;justify-content:space-between;padding:2px 0}.sm .tt{border-top:1px solid #3a1d63;margin-top:6px;padding-top:8px;font-weight:600;color:var(--teal)}
+.er{color:#ff7a9c;font-size:13px;min-height:1.2em;margin:4px 0}
+.of textarea{min-height:70px}.ok textarea{min-height:160px;font-size:12px}
+footer{background:#080116;border-top:1px solid #2d1556;padding:48px 6vw 20px;text-align:left}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;max-width:1100px;margin:0 auto}
+.fg b{display:block;margin-bottom:10px}.fg a{display:block;color:var(--mut);text-decoration:none;margin:4px 0;font-size:14px;cursor:pointer}.fg p{color:var(--mut);font-size:14px;max-width:340px;margin:8px 0 0}
+.cp{text-align:center;color:var(--mut);font-size:12px;margin:28px 0 0;border-top:1px solid #2d1556;padding-top:16px}
+@media(max-width:700px){.fg{grid-template-columns:1fr}}
+#fab{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#fab button{padding:6px 12px;font-size:11px;letter-spacing:.06em;box-shadow:none;opacity:.9}
+.tw{max-width:760px;margin:0 auto;overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;text-align:center}
+.tb th,.tb td{padding:12px 10px;border-bottom:1px solid #2d1556}
+.tb th{font-family:'Bebas Neue',Impact,sans-serif;font-size:20px;letter-spacing:.06em;color:var(--teal);font-weight:400}
+.tb td{color:var(--mut)}.tb td:first-child{font-weight:700;color:#fff}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;max-width:1100px;margin:0 auto;align-items:start;text-align:left}
+@media(max-width:860px){.og{grid-template-columns:1fr}}
+.oc{background:rgba(26,11,51,.9);border:1px solid #4a1f7a;border-radius:16px;padding:22px;margin-bottom:18px}
+.oc h3{font-size:30px}
+.ph-row{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.th{width:64px;height:64px;border-radius:8px;overflow:hidden;display:grid;place-items:center;flex:none}.th img{width:100%;height:100%;object-fit:cover}.th svg{width:80%;animation:none}
+.lb{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.lb b,.lb a{color:#fff;text-transform:none;letter-spacing:0;font-size:13px}.lb a{text-decoration:none;color:var(--teal)}
+.lb2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:18px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:transparent!important;color:#fff!important;border:1px solid #5b1a8c;border-radius:99px;padding:9px 16px;font:600 13px Poppins,sans-serif;text-transform:none;letter-spacing:0;display:inline-flex;align-items:center;gap:8px;box-shadow:none}
+.chip.on{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal) inset;background:rgba(23,227,208,.1)!important}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:inline-block}
+.ln{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #3a1d63}
+.ln .d{display:block;margin:2px 0 0;font-size:12px}
+.lq{display:flex;align-items:center;gap:6px}.lq button,.qt button{padding:4px 10px;font-size:14px}
+.lt{color:var(--teal)}
+.pbox{border:1px dashed #5b1a8c;border-radius:12px;padding:14px;margin:10px 0}
+.pbh{display:flex;justify-content:space-between;margin-bottom:8px}.pbh span{color:var(--mut);font-size:12px}
+.pr2{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:14px;flex-wrap:wrap}.pr2 span{color:var(--mut);min-width:96px}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:16px}
+.cpb{padding:4px 10px;font-size:11px;background:transparent!important;color:var(--teal)!important;border:1px solid var(--teal)}
+.pbox ol{margin:10px 0 8px;padding-left:20px;font-size:13px;color:var(--mut)}
+.ck{align-items:flex-start;text-transform:none;letter-spacing:0;font-size:13px;color:var(--mut)}.ck input{margin-top:3px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:13px}.kv b{text-align:right;font-weight:600}
+.oc label small{text-transform:none;letter-spacing:0}
+@media(max-width:440px){.nav a:last-child{display:none}}
+#offers{padding-bottom:0}
+.ogr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.ofr{background:linear-gradient(135deg,rgba(255,61,129,.18),rgba(255,154,60,.14));border:1px solid var(--pink);border-radius:14px;padding:20px;text-align:left}
+.ofr b{display:block;font-family:'Bebas Neue',Impact,sans-serif;font-size:26px;letter-spacing:.04em;font-weight:400}
+.ofr p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.ofr .cd{display:inline-block;margin-top:10px;padding:3px 12px;border:1px dashed var(--teal);color:var(--teal);border-radius:99px;font-size:12px;letter-spacing:.1em}
+.cprow{display:flex;gap:8px;margin-top:6px}.cprow button{padding:8px 16px;font-size:12px;flex:none}.cprow input{flex:1}
+.cp button{margin-left:10px;padding:3px 10px;font-size:10px;vertical-align:middle;box-shadow:none}
+.warn{color:#ffb86b;font-size:13px;margin:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="fab"></div>
+<div id="panel"></div>
+<script id="d" type="application/json">{"theme":{"a":"#ff0a60","b":"#ff9a3c"},"brand":"DIU HOODIE HUB","tagline":"The Hoodie Drop · Coming Hot","heroTitle":"WELCOME TO THE DIU HOODIE HUB","heroSub":"Heavyweight hoodies with sunset-neon energy. Built for late nights, long drives and loud streets.","cta":"Shop the drop","marquee":"★ LIMITED DROP ★ FREE DELIVERY ON 2+ HOODIES ★ CASH ON DELIVERY ★","shopTitle":"THE COLLECTION","aboutTitle":"MADE FOR THE NIGHT","aboutText":"Every hoodie is cut from 380 GSM fleece with a soft inner brushing and bold, long-lasting prints. Small batches, big attitude. Edit this text to tell your own story.","contactTitle":"ORDER NOW","contactText":"Tap Order on any hoodie or message us directly on WhatsApp.","whatsapp":"8801991369380","footer":"© 2026 DIU HOODIE HUB. All rights reserved.","products":[{"hide":false,"name":"Sunset Strip","price":"৳799","desc":"Heavyweight fleece with a neon sunset print.","img":"/_blob/a89db834f100fe880aec157395114bef","tag":"New"},{"hide":false,"name":"Neon Palm","price":"৳2,690","desc":"Oversized fit, palm-tree back graphic.","img":"","tag":"Best seller"},{"hide":false,"name":"Midnight Coast","price":"৳2,890","desc":"Full-zip hoodie with reflective details.","img":"","tag":"Limited"},{"hide":false,"name":"Hot Pink Heist","price":"৳2,390","desc":"Bold colour, soft inner brushing, kangaroo pocket.","img":"","tag":""}],"pws":"1315073044-3874981628-4044261821-3502606077","pwh":"7699c82f5f88bd42fe97a67d7ef9e750a080b244e09d2648b12e6cb954f01f51","blurb":"Premium heavyweight hoodies, delivered across Bangladesh.","chIn":"70","chOut":"120","features":[{"t":"Fast Delivery","d":"Dhaka 1–2 days · Outside Dhaka 3–5 days"},{"t":"Cash on Delivery","d":"Pay when your hoodie arrives"},{"t":"Size Support","d":"S to XXL – ask us if unsure"},{"t":"Premium Fabric","d":"Heavyweight brushed fleece"}],"colors":[{"n":"Black","c":"#2b2b2b"},{"n":"Maroon","c":"#6d1f2f"},{"n":"White","c":"#ffffff"},{"n":"Pink","c":"#f5b8d0"}],"sizes":[{"s":"S","chest":"38","len":"26","sh":"17"},{"s":"M","chest":"40","len":"27","sh":"18"},{"s":"L","chest":"42","len":"28","sh":"19"},{"s":"XL","chest":"44","len":"29","sh":"20"},{"s":"XXL","chest":"46","len":"30","sh":"21"}],"sizeNote":"Measurements are in inches and may vary by up to 1 inch. Between two sizes? Choose the larger one for a relaxed fit.","sizeTitle":"FIND YOUR FIT","orderTitle":"ORDER YOUR HOODIES","pay":{"cod":true,"bkash":"","nagad":"","name":""},"freeAll":false,"freeAbove":"0","offersTitle":"CURRENT OFFERS","offers":[{"t":"Launch offer","d":"Use the promo code at checkout to get a discount on your order.","code":"DIU10","off":"10","on":false}],"preTitle":"PRE-ORDER","preText":"Be first to get our next drop. Pre-order now and we will deliver as soon as it is ready."}</script>
+<script>
+let D=JSON.parse(document.getElementById('d').textContent);
+let can=false,tab='Dashboard',orders=[],col=null,tried=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=p=>p.split('.').reduce((o,k)=>o[k],D);
+const set=(p,v)=>{const a=p.split('.'),l=a.pop();a.reduce((o,k)=>o[k],D)[l]=v};
+const HOOD='<svg viewBox="0 0 120 120"><path d="M40 32 22 40 8 92 24 96 32 66V108H88V66L96 96 112 92 98 40 80 32Q60 46 40 32Z" fill="#12012b" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M42 16Q60 4 78 16L80 32Q60 46 40 32Z" fill="#2a0a4a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M46 30Q60 40 74 30" fill="none" stroke="#ff3d81" stroke-width="3"/><path d="M53 42v16M67 42v16" stroke="#17e3d0" stroke-width="3" stroke-linecap="round"/><path d="M42 84H78L82 102H38Z" fill="none" stroke="#ff3d81" stroke-width="3" stroke-linejoin="round"/></svg>';
+const PALM='<svg class="palm PP" viewBox="0 0 200 400" fill="none" stroke="#12012b" stroke-width="9" stroke-linecap="round"><path d="M90 400Q100 230 80 90"/><path d="M80 90Q30 60 0 110M80 90Q40 30 10 40M80 90Q90 20 140 30M80 90Q130 50 190 100M80 90Q140 90 175 150M80 90Q30 100 15 160"/></svg>';
+const img=p=>/^(https:\/\/|\/_blob\/)/.test(p.img||'')?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:HOOD;
+const wa=t=>'https://wa.me/'+String(D.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+const num=v=>+String(v).replace(/[^\d.]/g,'')||0;
+const fmt=n=>'৳'+n.toLocaleString('en-US');
+let S={p:0,c:0,s:'M',q:1,cart:[],pay:'cod',o:null,cp:null};
+const vis=()=>D.products.map((p,i)=>[p,i]).filter(x=>!x[0].hide);
+const cn=i=>D.colors[i]?D.colors[i].n:'';
+const card=(p,i)=>`<article class="card"><div class="ph g${i%4}">${p.pre?'<span class="tag">Pre-order</span>':p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}${img(p)}</div><div class="ci"><h3>${esc(p.name)}</h3><p class="d">${esc(p.desc)}</p>${p.pre&&p.preNote?`<p class="d" style="color:var(--teal);margin-top:-6px">${esc(p.preNote)}</p>`:''}<div class="row"><b class="pr">${esc(p.price)}</b><small>Choose size &amp; colour</small></div><button class="btn buy" data-o="${i}">${p.pre?'Pre-order now':'Order now'}</button></div></article>`;
+function render(){
+const s=document.documentElement.style;s.setProperty('--pink',D.theme.a);s.setProperty('--org',D.theme.b);
+S.cart=S.cart.filter(l=>D.products[l.p]);
+if(S.cp&&!(D.offers||[]).some(o=>o.on&&String(o.code).trim()===S.cp.code))S.cp=null;
+const sh=D.products.map((p,i)=>p.hide||p.pre?'':card(p,i)).join(''),pr=D.products.map((p,i)=>p.hide||!p.pre?'':card(p,i)).join('');
+const F=(D.features||[]).map(f=>`<div class="ft"><b>${esc(f.t)}</b><span>${esc(f.d)}</span></div>`).join('');
+const Z=D.sizes.map(z=>`<tr><td>${esc(z.s)}</td><td>${esc(z.chest)}"</td><td>${esc(z.len)}"</td><td>${esc(z.sh)}"</td></tr>`).join('');
+const O=(D.offers||[]).filter(o=>o.on).map(o=>`<div class="ofr"><b>${esc(o.t)}</b><p>${esc(o.d)}</p>${o.code?`<span class="cd">CODE: ${esc(o.code)}${num(o.off)>0?' · '+esc(num(o.off))+'% OFF':''}</span>`:''}</div>`).join('');
+const hc=(D.offers||[]).some(o=>o.on&&o.code&&num(o.off)>0);
+$('#app').innerHTML=`<header class="nav"><div class="logo">${esc(D.brand)}</div><nav><a href="#shop">Shop</a><a href="#sizes">Sizes</a><a href="#order">Order</a><a href="#contact">Contact</a></nav></header>
+<div class="hero">${PALM.replace('PP','l')}${PALM.replace('PP','r')}<div class="sun"></div><div class="hc"><p class="kick">${esc(D.tagline)}</p><h1>${esc(D.heroTitle)}</h1><p class="sub">${esc(D.heroSub)}</p><a class="btn hot" href="#shop">${esc(D.cta)}</a></div></div>
+<div class="feat">${F}</div>
+${O?`<section id="offers"><p class="eyebrow">Offers</p><h2>${esc(D.offersTitle)}</h2><div class="ogr">${O}</div></section>`:''}
+<section id="shop"><p class="eyebrow">Collection</p><h2>${esc(D.shopTitle)}</h2><div class="grid">${sh||'<p class="wrap">New hoodies coming soon.</p>'}</div></section>
+<section id="preorder"><p class="eyebrow">Coming soon</p><h2>${esc(D.preTitle)}</h2><p class="wrap" style="margin-bottom:28px">${esc(D.preText)}</p>${pr?`<div class="grid">${pr}</div>`:''}</section>
+<section id="sizes"><p class="eyebrow">Size guide</p><h2>${esc(D.sizeTitle)}</h2><div class="tw"><table class="tb"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th></tr></thead><tbody>${Z}</tbody></table></div><p class="wrap" style="font-size:13px;margin-top:16px">${esc(D.sizeNote)}</p></section>
+<section id="order"><p class="eyebrow">Order</p><h2>${esc(D.orderTitle)}</h2><div class="og"><div class="oc" id="pk"></div><div><div class="oc" id="cartb"></div>${hc?`<div class="oc" id="cpn"><label>Promo code<div class="cprow"><input id="cc" placeholder="Enter code" autocomplete="off"><button type="button" data-coupon>Apply</button></div></label><p class="d" id="cm" style="margin:8px 0 0"></p></div>`:''}<div class="oc"><p class="lb2" style="margin-top:0">Your details</p>
+<label>Full name<input id="fn" autocomplete="name" placeholder="As you want us to call you"></label>
+<div class="g2c"><label>Phone number<input id="ph" inputmode="tel" placeholder="01XXXXXXXXX" autocomplete="tel"></label><label>WhatsApp number<input id="wp" inputmode="tel" placeholder="01XXXXXXXXX" disabled></label></div>
+<label class="ck"><input type="checkbox" id="same" checked> Same as phone number</label>
+<label>Email <small>optional</small><input id="em" type="email" placeholder="you@example.com"></label>
+<label>Delivery address<textarea id="ad" placeholder="House, road, area, thana, district"></textarea></label>
+<label>Delivery area<select id="zn"><option value="in">Inside Dhaka</option><option value="out">Outside Dhaka</option></select></label>
+<div id="paym"></div>
+<label class="ck"><input type="checkbox" id="cs"> We use your name and numbers only to verify your payment and contact you about this order. We don’t share them or add you to any list.</label>
+<p class="er" id="oe"></p><button class="btn hot full" id="rv">Review order</button></div></div></div></section>
+<section id="about"><p class="eyebrow">About us</p><h2>${esc(D.aboutTitle)}</h2><p class="wrap">${esc(D.aboutText)}</p></section>
+<section id="contact"><p class="eyebrow">Get in touch</p><h2>${esc(D.contactTitle)}</h2><p class="wrap">${esc(D.contactText)}</p><a class="btn hot" data-o="-1" target="_blank" rel="noopener">Chat on WhatsApp</a></section>
+<footer><div class="fg"><div><div class="logo">${esc(D.brand)}</div><p>${esc(D.blurb||'')}</p></div><div><b>Quick links</b><a href="#shop">Shop</a><a href="#sizes">Size guide</a><a href="#order">Order</a></div><div><b>Contact</b><a data-o="-1" target="_blank" rel="noopener">WhatsApp: ${esc(D.whatsapp)}</a></div></div><p class="cp">${esc(D.footer)}${can?'<button class="hot" id="adm">⚙ Admin</button>':''}</p></footer>`;
+$('#fab').innerHTML='';reveal();rp();cmsg();rc()}
+function cmsg(){const m=$('#cm');if(m)m.innerHTML=S.cp?`Code <b>${esc(S.cp.code)}</b> applied: ${S.cp.off}% off. <button type="button" class="cpb" data-cr>Remove</button>`:''}
+function rp(){const v=vis(),el=$('#pk');if(!el)return;if(!v.length){el.innerHTML='<p class="d">No hoodies available right now.</p>';return}
+if(!v.some(x=>x[1]===S.p))S.p=v[0][1];const p=D.products[S.p],sz=D.sizes.map(z=>z.s);if(S.c>=D.colors.length)S.c=0;if(!sz.includes(S.s))S.s=sz[0]||'';
+el.innerHTML=`<div class="ph-row"><div class="th g${S.p%4}">${img(p)}</div><div><h3>Add hoodies</h3><p class="d" style="margin:0">Pick one colour and size at a time.</p></div></div>
+<div class="lb"><span>Hoodie</span><b>${esc(p.name)} · ${esc(p.price)}</b></div><div class="chips">${v.map(([q,i])=>`<button class="chip${i===S.p?' on':''}" data-pp="${i}">${esc(q.name)}${q.pre?' (Pre-order)':''}</button>`).join('')}</div>
+<div class="lb"><span>Colour</span><b>${esc(cn(S.c))} / ${esc(S.s)}</b></div><div class="chips">${D.colors.map((c,i)=>`<button class="chip${i===S.c?' on':''}" data-pc="${i}"><i class="dot" style="background:${esc(c.c)}"></i>${esc(c.n)}</button>`).join('')}</div>
+<div class="lb"><span>Size</span><a href="#sizes">Size guide</a></div><div class="chips">${sz.map(z=>`<button class="chip${z===S.s?' on':''}" data-ps="${esc(z)}">${esc(z)}</button>`).join('')}</div>
+<div class="lb"><span>Quantity</span></div><div class="qt"><button data-pq="-1">−</button><b>${S.q}</b><button data-pq="1">+</button></div><button class="btn hot" data-add style="margin-top:18px">${p.pre?'Add pre-order':'Add to order'}</button>`}
+function dl(){const z=$('#zn');return num(z&&z.value==='out'?D.chOut:D.chIn)}
+function tt(){const s=S.cart.reduce((a,l)=>a+num(D.products[l.p].price)*l.q,0),dc=S.cp?Math.round(s*S.cp.off/100):0;let dv=0;if(s){const fa=num(D.freeAbove);if(!D.freeAll&&!(fa>0&&s>=fa))dv=dl()}return{sub:s,disc:dc,del:dv,total:s?s-dc+dv:0}}
+const dtx=t=>t.sub?(t.del?fmt(t.del):'Free'):fmt(0);
+function rc(){const el=$('#cartb');if(!el)return;const t=tt(),n=S.cart.reduce((a,l)=>a+l.q,0);
+el.innerHTML=`<h3>Your order</h3>`+(S.cart.length?S.cart.map((l,i)=>{const p=D.products[l.p];return `<div class="ln"><div><b>${esc(p.name)}</b><span class="d">${esc(cn(l.c))} / ${esc(l.s)} · ${esc(p.price)} each${p.pre?' · Pre-order':''}</span></div><div class="lq"><button data-cq="${i},-1">−</button><b>${l.q}</b><button data-cq="${i},1">+</button><button data-cx="${i}">✕</button></div><b class="lt">${fmt(num(p.price)*l.q)}</b></div>`}).join(''):'<p class="d">No hoodies yet. Pick a colour, size and quantity, then press Add to order.</p>')+`<div class="sm"><div><span>Subtotal</span><span>${fmt(t.sub)}</span></div>${t.disc?`<div><span>Discount (${esc(S.cp.code)})</span><span>−${fmt(t.disc)}</span></div>`:''}<div><span>Delivery</span><span>${dtx(t)}</span></div><div class="tt"><span>${n} hoodie${n===1?'':'s'}</span><span>Total ${fmt(t.total)}</span></div></div>`;
+$('#rv').textContent='Review order · '+fmt(t.total);rpay()}
+function pm(){const a=[['bkash','bKash'],['nagad','Nagad']];if(D.pay.cod)a.push(['cod','Cash on delivery']);return a}
+function rpay(){const el=$('#paym');if(!el)return;const a=pm();if(!a.some(x=>x[0]===S.pay))S.pay=a[0][0];const t=tt(),w=S.pay!=='cod',n=a.find(x=>x[0]===S.pay)[1],num0=String(D.pay[S.pay]||'').trim(),tv=$('#trx')?$('#trx').value:'',pv=$('#pfrom')?$('#pfrom').value:'';
+let box;if(!w)box=`<div class="pbox"><p class="d" style="margin:0">Pay in cash when your hoodies arrive. We will confirm your order with you first.</p></div>`;
+else if(!num0)box=`<div class="pbox"><p class="warn">${n} payment is not set up yet. Please choose another payment method or contact us.</p></div>`;
+else box=`<div class="pbox"><div class="pbh"><b>${n}</b><span>Merchant account</span></div><div class="pr2"><span>Send to</span><b class="mono">${esc(num0)}</b><button type="button" class="cpb" data-cp="${esc(num0)}">Copy</button></div>${D.pay.name?`<div class="pr2"><span>Account name</span><b>${esc(D.pay.name)}</b></div>`:''}<div class="pr2"><span>Exact amount</span><b class="mono">${fmt(t.total)}</b></div><ol><li>Open ${n} and choose Send Money / Payment.</li><li>Send the full ${fmt(t.total)} in one payment.</li><li>Copy the Transaction ID from the confirmation SMS and paste it below.</li></ol><p class="d" style="margin:0">Your payment stays <b>Pending verification</b> until our team checks it. We confirm every order by phone or WhatsApp.</p></div><label>Transaction ID (TrxID)<input id="trx" placeholder="e.g. 9JK4M2XQ7A" autocomplete="off"></label><label>${n} number you paid from<input id="pfrom" inputmode="tel" placeholder="01XXXXXXXXX"></label>`;
+el.innerHTML=`<p class="lb2">Payment${w?' · full amount':''}</p><div class="chips">${a.map(([k,nm])=>`<button type="button" class="chip${k===S.pay?' on':''}" data-pm="${k}">${nm}</button>`).join('')}</div>`+box;
+if($('#trx')){$('#trx').value=tv;$('#pfrom').value=pv}}
+function val(){const g=i=>$('#'+i).value.trim(),er=m=>{$('#oe').textContent=m;return null},re=/^(\+?88)?01[3-9]\d{8}$/;
+if(!S.cart.length)return er('Please add at least one hoodie to your order.');
+if(g('fn').length<2)return er('Please enter your full name.');
+const ph=g('ph').replace(/[\s-]/g,'');if(!re.test(ph))return er('Enter a valid phone number (01XXXXXXXXX).');
+const wp=$('#same').checked?ph:g('wp').replace(/[\s-]/g,'');if(!re.test(wp))return er('Enter a valid WhatsApp number (01XXXXXXXXX).');
+if(g('ad').length<10)return er('Please enter your full delivery address.');
+let tx='',pf='';if(S.pay!=='cod'){if(!String(D.pay[S.pay]||'').trim())return er('This payment method is not available yet. Please choose another.');tx=g('trx');pf=g('pfrom').replace(/[\s-]/g,'');if(tx.length<6)return er('Enter the Transaction ID (TrxID) from your payment SMS.');if(!re.test(pf))return er('Enter the number you paid from (01XXXXXXXXX).')}
+if(!$('#cs').checked)return er('Please tick the box to continue.');
+$('#oe').textContent='';return{n:g('fn'),ph,wp,em:g('em'),ad:g('ad'),z:$('#zn').value,tx,pf}}
+const pmn=()=>pm().find(x=>x[0]===S.pay)[1];
+function review(){const o=val();if(!o)return;S.o=o;const t=tt(),m=document.createElement('div');m.id='om';
+m.innerHTML=`<div class="of"><button class="x" data-x>✕</button><h3>Review your order</h3>${S.cart.map(l=>{const p=D.products[l.p];return `<div class="kv"><span>${esc(p.name)} · ${esc(cn(l.c))} / ${esc(l.s)} × ${l.q}${p.pre?' (Pre-order)':''}</span><b>${fmt(num(p.price)*l.q)}</b></div>`}).join('')}
+<div class="sm"><div><span>Subtotal</span><span>${fmt(t.sub)}</span></div>${t.disc?`<div><span>Discount (${esc(S.cp.code)})</span><span>−${fmt(t.disc)}</span></div>`:''}<div><span>Delivery (${o.z==='in'?'Inside':'Outside'} Dhaka)</span><span>${dtx(t)}</span></div><div class="tt"><span>Total</span><span>${fmt(t.total)}</span></div></div>
+<div class="kv"><span>Name</span><b>${esc(o.n)}</b></div><div class="kv"><span>Phone</span><b>${esc(o.ph)}</b></div><div class="kv"><span>WhatsApp</span><b>${esc(o.wp)}</b></div><div class="kv"><span>Address</span><b>${esc(o.ad)}</b></div><div class="kv"><span>Payment</span><b>${esc(pmn())}${o.tx?' · '+esc(o.tx):''}</b></div>
+<button class="btn hot full" data-send style="margin-top:16px">Confirm order</button><button class="btn full" data-x style="margin-top:8px">Back</button></div>`;document.body.appendChild(m)}
+function send(){const o=S.o,t=tt(),id='DHH'+Math.random().toString(36).slice(2,7).toUpperCase();
+const py=S.pay==='cod'?'Cash on delivery':`${pmn()} – TrxID ${o.tx} (paid from ${o.pf}) – pending verification`;
+const msg=[`🛒 *New Order ${id}*`,'',...S.cart.map((l,i)=>{const p=D.products[l.p];return `${i+1}) ${p.name} – ${cn(l.c)} / ${l.s} × ${l.q} = ${fmt(num(p.price)*l.q)}${p.pre?' [PRE-ORDER'+(p.preNote?' – '+p.preNote:'')+']':''}`}),'',`Subtotal: ${fmt(t.sub)}`,t.disc?`Discount (${S.cp.code}): −${fmt(t.disc)}`:null,`Delivery (${o.z==='in'?'Inside':'Outside'} Dhaka): ${dtx(t)}`,`*Total: ${fmt(t.total)}*`,`Payment: ${py}`,'',`Name: ${o.n}`,`Phone: ${o.ph}`,`WhatsApp: ${o.wp}`,o.em?`Email: ${o.em}`:null,`Address: ${o.ad}`].filter(x=>x!==null).join('\n').trim();
+const url=wa(msg);
+$('#om .of').innerHTML=`<button class="x" data-x>✕</button><div class="ok"><h3>Order placed!</h3><p class="d">Your order ID is <b>${id}</b>. Tap <b>Send order details</b> so we receive it. We will confirm your order with you soon.</p><a class="btn hot full" href="${url}" target="_blank" rel="noopener">Send order details</a><label>Order details<textarea readonly>${esc(msg)}</textarea></label></div>`;
+S.cart=[];rc();try{window.open(url,'_blank')}catch(x){}}
+function parseOrder(t){const L=t.split(/\r?\n/).map(x=>x.trim()),f=k=>{const l=L.find(x=>x.toLowerCase().startsWith(k.toLowerCase()+':'));return l?l.slice(l.indexOf(':')+1).trim():''};
+const id=(t.match(/New Order\s+([A-Z0-9]+)/i)||[])[1]||'',items=L.filter(x=>/^\d+\)/.test(x)).join('\n'),tm=t.match(/Total:\s*৳\s*([\d,.]+)/),name=f('Name');
+if(!name||!items)return null;return{oid:id,cust:name,phone:f('Phone'),wa:f('WhatsApp'),email:f('Email'),addr:f('Address'),item:items,amount:tm?+tm[1].replace(/,/g,''):0,pay:f('Payment'),status:'New',ts:Date.now()}}
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='same')$('#wp').disabled=e.target.checked;if(i==='zn')rc()});
+function reveal(){const els=document.querySelectorAll('#app section h2,#app .card,#app .wrap,#app #contact .btn');
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+els.forEach((e,i)=>{e.classList.add('rv');e.style.animationDelay=(i%4)*90+'ms';io.observe(e)});
+if(!window._p){window._p=1;addEventListener('scroll',()=>{const h=document.querySelector('.hero');if(h)h.style.setProperty('--sy',Math.min(scrollY,700));const nv=document.querySelector('.nav');if(nv)nv.classList.toggle('sc',scrollY>40)},{passive:true})}}
+const fld=(p,l,t)=>`<label>${l}${t==='t'?`<textarea data-k="${p}">${esc(get(p))}</textarea>`:`<input${t==='c'?' type="color"':''} data-k="${p}" value="${esc(get(p))}">`}</label>`;
+const TABS=['Dashboard','Products','Offers','Sizes','Content','Settings','Orders'];
+function show(){
+const live=orders.filter(o=>o.status!=='Cancelled'),rev=live.reduce((a,o)=>a+(+o.amount||0),0);
+let b='';
+if(tab==='Dashboard')b=`<h3>Overview</h3><div class="stats"><div class="st"><b>${D.products.length}</b>Products</div><div class="st"><b>${D.products.filter(p=>!p.hide).length}</b>Visible in store</div><div class="st"><b>${orders.length}</b>Orders logged</div><div class="st"><b>${orders.filter(o=>o.status==='New').length}</b>New orders</div><div class="st"><b>${rev.toLocaleString()}</b>Revenue (৳)</div></div><p class="d">Customer orders arrive on your WhatsApp. Open Orders and paste the message to add it here and track its status. Press <b>Save &amp; publish</b> after changes so everyone sees them.</p>`;
+if(tab==='Products')b='<h3>Products</h3>'+D.products.map((p,i)=>`<div class="pc"><div class="pt"><b>#${i+1} ${esc(p.name)}</b><span><button data-mv="${i},-1">↑</button><button data-mv="${i},1">↓</button><button data-del="${i}">Delete</button></span></div>${fld(`products.${i}.name`,'Name')}${fld(`products.${i}.price`,'Price (e.g. ৳2,490)')}${fld(`products.${i}.desc`,'Description','t')}${fld(`products.${i}.tag`,'Badge (optional)')}${fld(`products.${i}.img`,'Image URL')}<button data-up="${i}">Upload image</button><label class="ck"><input type="checkbox" data-k="products.${i}.pre"${p.pre?' checked':''}> Pre-order item (shows in the Pre-order section)</label>${fld(`products.${i}.preNote`,'Pre-order note (e.g. Ships in 10–15 days)')}<label class="ck"><input type="checkbox" data-k="products.${i}.hide"${p.hide?' checked':''}> Hide from store</label></div>`).join('')+'<button class="hot" id="add">+ Add hoodie</button>';
+if(tab==='Offers')b='<h3>Offers</h3><p class="d">Turn an offer on to show it on the website. Add a promo code and a discount % so customers can use it in the order form.</p>'+D.offers.map((o,i)=>`<div class="pc"><div class="pt"><b>${esc(o.t)}</b><button data-xdel="${i}">Delete</button></div>${fld(`offers.${i}.t`,'Offer title')}${fld(`offers.${i}.d`,'Offer text','t')}<div class="g2c">${fld(`offers.${i}.code`,'Promo code (optional)')}${fld(`offers.${i}.off`,'Discount % (optional)')}</div><label class="ck"><input type="checkbox" data-k="offers.${i}.on"${o.on?' checked':''}> Show this offer on the website</label></div>`).join('')+'<button class="hot" data-xadd>+ Add offer</button>'+fld('offersTitle','Offers section title');
+if(tab==='Sizes')b='<h3>Size guide (inches)</h3>'+D.sizes.map((z,i)=>`<div class="pc"><div class="pt"><b>${esc(z.s)}</b><button data-sdel="${i}">Delete</button></div><div class="g2c">${fld(`sizes.${i}.s`,'Size')}${fld(`sizes.${i}.chest`,'Chest')}${fld(`sizes.${i}.len`,'Length')}${fld(`sizes.${i}.sh`,'Shoulder')}</div></div>`).join('')+'<button class="hot" data-sadd>+ Add size</button>'+fld('sizeTitle','Section title')+fld('sizeNote','Note under the table','t')+'<h3 style="margin-top:24px">Colours</h3>'+D.colors.map((c,i)=>`<div class="pc"><div class="g2c">${fld(`colors.${i}.n`,'Colour name')}${fld(`colors.${i}.c`,'Colour','c')}</div><button data-cdel="${i}">Delete</button></div>`).join('')+'<button class="hot" data-cadd>+ Add colour</button>';
+if(tab==='Content')b='<h3>Website text</h3>'+[['brand','Store name'],['tagline','Tagline'],['heroTitle','Hero title'],['heroSub','Hero text','t'],['cta','Hero button'],['shopTitle','Shop title'],['orderTitle','Order section title'],['preTitle','Pre-order section title'],['preText','Pre-order text','t'],['aboutTitle','About title'],['aboutText','About text','t'],['contactTitle','Contact title'],['contactText','Contact text','t'],['footer','Copyright line'],['blurb','Footer description','t']].map(f=>fld(...f)).join('')+(D.features||[]).map((f,i)=>fld(`features.${i}.t`,`Feature ${i+1} title`)+fld(`features.${i}.d`,`Feature ${i+1} text`)).join('');
+if(tab==='Settings')b='<h3>Settings</h3>'+fld('whatsapp','WhatsApp number (country code, digits only)')+fld('chIn','Delivery charge inside Dhaka (৳)')+fld('chOut','Delivery charge outside Dhaka (৳)')+'<label class="ck"><input type="checkbox" data-k="freeAll"'+(D.freeAll?' checked':'')+'> Free delivery on ALL orders</label>'+fld('freeAbove','Free delivery on orders of (৳) or more (0 = off)')+'<h3 style="margin-top:20px">Payment</h3><label class="ck"><input type="checkbox" data-k="pay.cod"'+(D.pay.cod?' checked':'')+'> Allow Cash on delivery</label>'+fld('pay.name','Account name (shown to customers)')+fld('pay.bkash','bKash number')+fld('pay.nagad','Nagad number')+'<p class="d">bKash and Nagad always show on the order form. Add your numbers here.</p>'+'<div class="g2c">'+fld('theme.a','Main colour','c')+fld('theme.b','Second colour','c')+'</div><button id="chpw" style="margin-top:16px">Change admin password</button>';
+if(tab==='Orders')b='<h3>Orders (private)</h3>'+(col?`<div class="pc"><p class="d" style="margin-top:0">When a customer orders, the details reach your WhatsApp. Paste that message here and tap Add.</p><textarea id="pst" placeholder="Paste the order message (starts with New Order…)"></textarea><button class="hot" id="padd" style="margin-top:10px">Add pasted order</button> <span id="pmsg" class="d"></span><details style="margin-top:12px"><summary class="d">Add an order manually</summary><div class="g2c" style="margin-top:8px"><input id="oc" placeholder="Customer"><input id="op" placeholder="Phone"><input id="oi" placeholder="Item / size"><input id="oa" type="number" placeholder="Amount ৳"></div><button class="hot" id="oadd" style="margin-top:10px">Add order</button></details></div>`+orders.sort((a,c)=>(c.ts||0)-(a.ts||0)).map(o=>`<div class="pc"><div class="pt"><b>${esc(o.oid?'#'+o.oid+' · ':'')}${esc(o.cust)}</b><button data-odel="${o.id}">Delete</button></div><p class="d" style="margin:2px 0">${esc(o.phone)}${o.wa&&o.wa!==o.phone?' · WhatsApp '+esc(o.wa):''}</p><div style="white-space:pre-line;font-size:14px;margin:6px 0">${esc(o.item)}</div><div class="kv"><span>Total</span><b>৳${esc(o.amount)}</b></div>${o.pay?`<div class="kv"><span>Payment</span><b>${esc(o.pay)}</b></div>`:''}${o.addr?`<p class="d" style="margin:4px 0">${esc(o.addr)}</p>`:''}<select data-ost="${o.id}">${['New','Confirmed','Shipped','Delivered','Cancelled'].map(s=>`<option${s===o.status?' selected':''}>${s}</option>`).join('')}</select></div>`).join(''):'<p class="d">Orders need a signed-in owner session. Reopen the page from your claude.ai account.</p>');
+$('#panel').innerHTML=`<div class="bar"><div class="tabs">${TABS.map(t=>`<button data-tab="${t}"${t===tab?' class="on"':''}>${t}</button>`).join('')}</div><span id="st"></span><button class="hot" id="sv">Save &amp; publish</button><button id="cl">Close</button></div><div class="pb">${b}</div>`}
+async function hp(pw,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function ask(title,ph,two){return new Promise(res=>{const m=document.createElement('div');m.id='lock';m.innerHTML=`<form class="lk"><h3>${title}</h3><input type="password" id="l1" placeholder="${ph}" autocomplete="off">${two?'<input type="password" id="l2" placeholder="Repeat password" autocomplete="off">':''}<p id="le"></p><button class="hot">OK</button><button type="button" id="lc">Cancel</button></form>`;document.body.appendChild(m);const f=m.firstChild,q=s=>f.querySelector(s);q('#l1').focus();f.onsubmit=e=>{e.preventDefault();const a=q('#l1').value,b=two?q('#l2').value:a;if(two&&a.length<6){q('#le').textContent='Use at least 6 characters.';return}if(a!==b){q('#le').textContent='Passwords do not match.';return}m.remove();res(a)};q('#lc').onclick=()=>{m.remove();res(null)}})}
+async function savePage(){const a=await claude.use('artifact'),c=document.documentElement.cloneNode(true);['#app','#fab','#panel','#lock'].forEach(s=>{const e=c.querySelector(s);if(e){e.innerHTML='';e.removeAttribute('style')}});c.querySelectorAll('head style').forEach((s,i)=>{if(i)s.remove()});c.querySelector('#d').textContent=JSON.stringify(D).replace(/</g,'\\u003c');await a.publish('<!DOCTYPE html>\n'+c.outerHTML)}
+async function gate(){
+if(!D.pwh){const a=await ask('Create admin password','New password (min 6)',true);if(!a)return false;D.pws=[...crypto.getRandomValues(new Uint32Array(4))].join('-');D.pwh=await hp(a,D.pws);try{await savePage()}catch(x){}return false}
+for(let n=0;n<3;n++){const a=await ask(n?'Wrong password – try again':'Admin login','Password');if(a===null)return false;if(await hp(a,D.pws)===D.pwh)return true}
+return false}
+function yn(msg){return new Promise(res=>{const m=document.createElement('div');m.id='lock';m.innerHTML=`<div class="lk"><h3>${msg}</h3><button class="hot" id="yy">Yes</button><button id="nn">No</button></div>`;document.body.appendChild(m);m.querySelector('#yy').onclick=()=>{m.remove();res(true)};m.querySelector('#nn').onclick=()=>{m.remove();res(false)}})}
+async function openAdm(){
+$('#panel').style.display='block';
+if(!tried){tried=true;try{const db=await claude.use('db'),u=await claude.use('user');if(db&&u){col=db.collection('data/users/'+await u.id());col.onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));if($('#panel').style.display==='block'&&(tab==='Orders'||tab==='Dashboard'))show()})}}catch(x){}}
+show()}
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(k){set(k,t.type==='checkbox'?t.checked:t.value);$('#st').textContent='Unsaved changes'}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ost&&col)col.doc(t.dataset.ost).update({status:t.value})});
+document.addEventListener('click',async e=>{
+const t=e.target.closest('a,button');if(!t)return;const d=t.dataset;
+if(d.x!==undefined){const m=$('#om');if(m)m.remove()}
+if(d.pp!==undefined){S.p=+d.pp;rp()}
+if(d.pc!==undefined){S.c=+d.pc;rp()}
+if(d.ps!==undefined){S.s=d.ps;rp()}
+if(d.pq!==undefined){S.q=Math.max(1,Math.min(10,S.q+ +d.pq));rp()}
+if(d.add!==undefined){const l=S.cart.find(x=>x.p===S.p&&x.c===S.c&&x.s===S.s);if(l)l.q=Math.min(20,l.q+S.q);else S.cart.push({p:S.p,c:S.c,s:S.s,q:S.q});S.q=1;rp();rc()}
+if(d.cq){const[i,v]=d.cq.split(',').map(Number),l=S.cart[i];if(l){l.q=Math.max(1,Math.min(20,l.q+v));rc()}}
+if(d.cx!==undefined){S.cart.splice(+d.cx,1);rc()}
+if(d.pm){S.pay=d.pm;rpay()}
+if(d.cp!==undefined){try{await navigator.clipboard.writeText(d.cp);t.textContent='Copied'}catch(x){t.textContent='Select & copy'}setTimeout(()=>{t.textContent='Copy'},1600)}
+if(t.id==='rv')review();
+if(d.send!==undefined)send();
+if(d.o!==undefined){const i=+d.o;if(i<0)t.href=wa('Hi! I’d like to order a hoodie.');else{S.p=i;rp();$('#order').scrollIntoView({behavior:'smooth'})}}
+if(d.sadd!==undefined){D.sizes.push({s:'New',chest:'',len:'',sh:''});show()}
+if(d.sdel!==undefined){D.sizes.splice(+d.sdel,1);show()}
+if(d.cadd!==undefined){D.colors.push({n:'New colour',c:'#888888'});show()}
+if(d.cdel!==undefined){D.colors.splice(+d.cdel,1);show()}
+if(d.xadd!==undefined){D.offers.push({t:'New offer',d:'Describe your offer.',code:'',off:'',on:false});show()}
+if(d.xdel!==undefined){D.offers.splice(+d.xdel,1);show()}
+if(d.coupon!==undefined){const v=$('#cc').value.trim().toUpperCase(),o=(D.offers||[]).find(x=>x.on&&x.code&&String(x.code).trim().toUpperCase()===v&&num(x.off)>0);if(o){S.cp={code:String(o.code).trim(),off:Math.min(90,num(o.off))};cmsg();rc()}else{S.cp=null;rc();$('#cm').textContent=v?'This code is not valid.':'Enter a promo code.'}}
+if(d.cr!==undefined){S.cp=null;cmsg();rc()}
+if(t.id==='padd'&&col){const o=parseOrder($('#pst').value),m=$('#pmsg');if(!o)m.textContent='Could not read that message. Paste the full order message.';else if(o.oid&&orders.some(x=>x.oid===o.oid))m.textContent='This order is already added.';else{await col.add(o);$('#pst').value='';m.textContent='Order added.'}}
+if(t.id==='adm'&&await gate())openAdm();
+if(t.id==='cl'){$('#panel').style.display='none';render()}
+if(d.tab){tab=d.tab;show()}
+if(t.id==='chpw'){const a=await ask('New admin password','New password (min 6)',true);if(a){D.pws=[...crypto.getRandomValues(new Uint32Array(4))].join('-');D.pwh=await hp(a,D.pws);$('#st').textContent='Password changed – press Save & publish'}}
+if(t.id==='add'){D.products.push({name:'New Hoodie',price:'৳2,500',desc:'Describe this hoodie.',img:'',tag:'New',hide:false});show()}
+if(d.del!==undefined&&await yn('Delete this hoodie?')){D.products.splice(+d.del,1);show()}
+if(d.mv){const[i,s]=d.mv.split(',').map(Number),j=i+s;if(D.products[j]){[D.products[i],D.products[j]]=[D.products[j],D.products[i]];show()}}
+if(d.up!==undefined){const i=+d.up;let a=null;try{a=await claude.use('assets')}catch(x){}
+if(!a){$('#st').textContent='Image upload is not available. Paste an https:// image link instead.';return}
+const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{try{D.products[i].img=(await a.upload(f.files[0])).url;show()}catch(x){$('#st').textContent='Upload failed'}};f.click()}
+if(t.id==='oadd'){const v=id=>$('#'+id).value.trim();if(!v('oc')||!col)return;await col.add({cust:v('oc'),phone:v('op'),item:v('oi'),amount:+v('oa')||0,status:'New',ts:Date.now()})}
+if(d.odel&&col&&await yn('Delete this order?'))col.doc(d.odel).delete();
+if(t.id==='sv'){$('#st').textContent='Saving…';try{const a=await claude.use('artifact'),c=document.documentElement.cloneNode(true);['#app','#fab','#panel'].forEach(s=>{const e=c.querySelector(s);e.innerHTML='';e.removeAttribute('style')});c.querySelectorAll('head style').forEach((s,i)=>{if(i)s.remove()});c.querySelector('#d').textContent=JSON.stringify(D).replace(/</g,'\\u003c');await a.publish('<!DOCTYPE html>\n'+c.outerHTML)}catch(x){$('#st').textContent='Could not save: '+(x&&x.code||'error')}}
+});
+render();
+(async()=>{try{const u=window.claude&&await claude.use('user');can=!!u&&await u.canEdit()}catch(x){}render()})();
+</script>
+
+
+</body></html>
